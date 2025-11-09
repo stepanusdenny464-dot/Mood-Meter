@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> form{display: grid;grid-template-columns: 1fr 1fr; width: 400px;}</style>
+</head>
+<body>
+    <header>
+        <h1>moodnya Gmn?:</h1>
+        <form id="isi">
+            <label for="Nama"> Masukan nama anda:</label>
+            <input type="text" id="Nama" name="Nama" placeholder="Nama anda">
+            <label type="text" for="Mood">Bagaimana Mood Anda:</label>
+            <input id="Mood" placeholder="Mood anda">
+            <label for="Alasan"> Alasan Merasa Demikian:</label>
+            <input type="text" id="Alasan" placeholder="Alasan Anda">
+            <button type="submit">Kirim</button>
+        </form>
+    </header>
+    <script>
+        document.getElementById("isi").addEventListener('submit', () =>{
+            event.preventDefault();
+            let Nama =document.getElementById("Nama").value;
+            let Mood=document.getElementById("Mood").value;
+            let Alasan=document.getElementById("Alasan").value;
+            if(Mood == "Happy"){
+            document.body.style.backgroundColor = "yellow";
+            }else if(Mood == "Ok"){
+            document.body.style.backgroundColor = "lightgray";
+            }else{
+            document.body.style.backgroundColor = "lightblue";
+            }
+
+
+            alert(`Halo ${Nama}, kamu merasa ${Mood} karena ${Alasan}!`)
+        })
+    </script>
+</body>
+</html>
